@@ -1,0 +1,78 @@
+﻿function envoyerMailsDepartFinal() {
+  // L'ID de ton image (celui qui fonctionne)
+  var fileId = "1Y-oSmsoV_Pm3EvSr7XSDahVen820AaId";
+ 
+  // On récupère l'image
+  var imageBlob = DriveApp.getFileById(fileId).getBlob();
+
+
+  var feuille = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = feuille.getDataRange().getValues();
+ 
+  for (var i = 1; i < data.length; i++) {
+    var ligne = data[i];
+    var email = ligne[0];  
+    var prenom = ligne[2];  
+    var intro = ligne[3];  
+    var statut = ligne[4];  
+   
+    if (email != "" && statut != "Envoyé") {
+     
+      var corpsHtml = `
+      <!DOCTYPE html>
+      <html>
+      <body style="margin: 0; padding: 0; background-color: #ffcce6; font-family: 'Arial', sans-serif;">
+        <div style="background: linear-gradient(135deg, #ff99cc 0%, #ff66b2 100%); padding: 20px; min-height: 100vh; box-sizing: border-box;">
+          <center>
+              <div style="background-color: #ffffff; width: 95%; max-width: 1000px; border: 3px solid #ff1493; box-shadow: 10px 10px 0px rgba(0,0,0,0.15); border-radius: 8px; overflow: hidden;">
+               
+                <div style="background: linear-gradient(to right, #ff1493, #ff69b4); padding: 8px 12px; border-bottom: 3px solid #ff1493; color: white; font-family: 'Courier New', monospace; font-weight: bold; text-align: left;">
+                  <span style="float:right; background:white; color:#ff1493; border-radius:50%; width:20px; height:20px; text-align:center; line-height:20px; font-size:12px; cursor:not-allowed;">X</span>
+                  <3 SYSTEM_ALERT: AN ICON IS MISSING
+                </div>
+
+
+                <div style="background-color: #000;">
+                  <img src="cid:monGifDepart" alt="Bye Bye" style="width: 100%; height: auto; display: block; border-bottom: 3px solid #ff1493;">
+                </div>
+
+
+                <div style="padding: 30px 5%; background-color: #fff0f5; text-align: center;">
+                 
+                  <p style="font-size: 20px; color: #d1006b; margin-top: 0; margin-bottom: 15px;">
+                    <strong>${intro} ${prenom},</strong>
+                  </p>
+                 
+                  <p style="font-size: 18px; color: #444; line-height: 1.6;">
+                    Comme le dit mon incroyable GIF : BYE <br>
+                  </p>
+
+
+                  <a href="https://www.linkedin.com/in/noemie-catry/" style="display: inline-block; background-color: #ff1493; color: #fff; text-decoration: none; padding: 15px 40px; font-weight: bold; border-radius: 50px; margin-top: 20px; border: 2px solid white; box-shadow: 0 4px 10px rgba(255,20,147,0.3); font-size: 18px;">
+                    KEEP IN TOUCH ✨
+                  </a>
+                 
+                  <br><br>
+                  <span style="font-size: 12px; color: #aaa;">SLAY 4ever.</span>
+                </div>
+              </div>
+          </center>
+        </div>
+      </body>
+      </html>
+      `;
+
+
+      GmailApp.sendEmail(email, "Alerte : C'est la fin ✨", "Active les images !", {
+        htmlBody: corpsHtml,
+        inlineImages: {
+          monGifDepart: imageBlob
+        },
+        name: 'Boss Lady',
+        replyTo: 'noemie.catry@skema.edu'
+      });
+     
+      feuille.getRange(i + 1, 5).setValue("Envoyé");
+    }
+  }
+}
